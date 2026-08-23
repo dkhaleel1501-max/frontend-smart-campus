@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="site-header__brand">
+      <span class="brand-mark">🎓</span>
+      <div>
+        <h1>Smart Campus AI</h1>
+        <p>Campus information · Attendance · HOD management</p>
+      </div>
+    </div>
+    <button class="btn btn--ghost" id="hodPortalBtn">HOD Portal</button>
+  </header>
+
+  <div class="page">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <h2>Your campus, one intelligent assistant.</h2>
+      <p>Ask where a lab is, find a classroom, check rules, view tomorrow's events, or calculate attendance — all backed by live campus records.</p>
+      <div class="hero__actions">
+        <button class="btn btn--light" data-goto="assistant">Ask Campus AI</button>
+        <button class="btn btn--outline-light" data-goto="attendance">Attendance Calculator</button>
+      </div>
+    </section>
+
+    <!-- ===== TABS ===== -->
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="assistant">AI Assistant</button>
+      <button class="tab" data-tab="attendance">Attendance</button>
+      <button class="tab" data-tab="campusinfo">Campus Info</button>
+      <button class="tab" data-tab="hod">HOD Demo</button>
+    </nav>
+
+    <!-- ===== PANEL: AI ASSISTANT ===== -->
+    <section class="panel is-active" id="panel-assistant">
+      <div class="panel-grid">
+
+        <div class="card">
+          <h3>Campus AI Assistant</h3>
+          <p class="card__hint">Try: "Where is CSE Lab 2?" or "What event is tomorrow?"</p>
+
+          <form id="askForm" class="ask-form">
+            <input type="text" id="askInput" placeholder="Where is the AI Lab?" autocomplete="off">
+            <button type="submit" class="btn btn--primary">Get Answer</button>
+          </form>
+
+          <div id="askLog" class="ask-log" aria-live="polite"></div>
+        </div>
+
+        <aside class="card card--sidebar">
+          <h4>Fast answers</h4>
+          <button class="fast-item" data-q="Where is CSE Lab 2?">
+            <span class="fast-item__icon">📍</span>
+            <span>Exact locations from campus records</span>
+          </button>
+          <button class="fast-item" data-q="Is there any event tomorrow?">
+            <span class="fast-item__icon">📅</span>
+            <span>Tomorrow and upcoming event updates</span>
+          </button>
+          <button class="fast-item" data-q="What classroom is assigned to CSE?">
+            <span class="fast-item__icon">🏫</span>
+            <span>Classroom, lab and block search</span>
+          </button>
+          <button class="fast-item" data-q="What announcements were posted today?">
+            <span class="fast-item__icon">📣</span>
+            <span>Latest announcements and rules</span>
+          </button>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===== PANEL: ATTENDANCE ===== -->
+    <section class="panel" id="panel-attendance">
+      <div class="panel-grid">
+
+        <div class="card">
+          <h3>Attendance Calculator</h3>
+          <p class="card__hint">Enter your classes attended and total held — the policy thresholds come straight from the database.</p>
+
+          <form id="attendanceForm" class="attendance-form">
+            <label>
+              Classes attended
+              <input type="number" id="attAttended" min="0" required>
+            </label>
+            <label>
+              Classes held (total)
+              <input type="number" id="attTotal" min="1" required>
+            </label>
+            <button type="submit" class="btn btn--primary">Calculate</button>
+          </form>
+
+          <div id="attendanceResult" class="attendance-result"></div>
+        </div>
+
+        <aside class="card card--sidebar">
+          <h4>How it's decided</h4>
+          <p class="muted">Thresholds are read live from the <code>attendance_policy</code> table, so a HOD can change them without touching any code.</p>
+          <ul class="policy-list" id="policyList">
+            <li>Loading policy…</li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===== PANEL: CAMPUS INFO ===== -->
+    <section class="panel" id="panel-campusinfo">
+      <div class="info-grid">
+
+        <div class="card">
+          <h3>Labs &amp; Locations</h3>
+          <div id="locationsList" class="info-list">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Faculty Directory</h3>
+          <div id="facultyList" class="info-list">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Upcoming Exams</h3>
+          <div id="examsList" class="info-list">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Attendance Rules</h3>
+          <div id="attendanceRulesList" class="info-list">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Department Rules</h3>
+          <select id="deptRuleSelect" class="select">
+            <option value="general">General</option>
+            <option value="cse">CSE</option>
+            <option value="ece">ECE</option>
+          </select>
+          <div id="deptRulesList" class="info-list">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Upcoming Events</h3>
+          <div id="eventsList" class="info-list">Loading…</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PANEL: HOD DEMO ===== -->
+    <section class="panel" id="panel-hod">
+
+      <div class="card" id="hodLoginCard">
+        <h3>HOD Portal — Demo Login</h3>
+        <p class="card__hint">Demo credentials: <code>hod</code> / <code>hod123</code> (set in the backend's <code>.env</code>)</p>
+        <form id="hodLoginForm" class="hod-login-form">
+          <input type="text" id="hodUsername" placeholder="Username" autocomplete="username">
+          <input type="password" id="hodPassword" placeholder="Password" autocomplete="current-password">
+          <button type="submit" class="btn btn--primary">Log in</button>
+        </form>
+        <p id="hodLoginError" class="error-text"></p>
+      </div>
+
+      <div id="hodDashboard" class="hidden">
+        <div class="stat-row" id="hodStats"></div>
+
+        <div class="panel-grid">
+          <div class="card">
+            <h3>Post an Announcement</h3>
+            <form id="hodAnnouncementForm" class="stacked-form">
+              <textarea id="hodAnnouncementText" rows="3" placeholder="e.g. Semester exam schedule released."></textarea>
+              <button type="submit" class="btn btn--primary">Publish</button>
+            </form>
+            <p id="hodAnnouncementStatus" class="status-text"></p>
+          </div>
+
+          <div class="card">
+            <h3>Add an Event</h3>
+            <form id="hodEventForm" class="stacked-form">
+              <input type="text" id="hodEventTitle" placeholder="Event title">
+              <input type="text" id="hodEventTime" placeholder="Time (e.g. 3:00 PM)">
+              <input type="text" id="hodEventLocation" placeholder="Location">
+              <input type="date" id="hodEventDate">
+              <button type="submit" class="btn btn--primary">Add event</button>
+            </form>
+            <p id="hodEventStatus" class="status-text"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Student Attendance Overview</h3>
+          <table class="student-table" id="studentTable">
+            <thead>
+              <tr><th>Roll No.</th><th>Name</th><th>Section</th><th>Attended</th><th>Total</th><th>%</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
